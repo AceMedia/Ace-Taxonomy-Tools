@@ -2,6 +2,9 @@
 
 Plain-English record of what changed in each release. Dates are when the version was pushed.
 
+## 0.3.2 - 27 October 2026
+- Taking a post out of a retired term now purges that term's archive too, not only adding one.
+
 ## 0.3.1 - 10 September 2026
 - Batch editor keyboard model: a legend above the table and a live "where am I" line (term, field, row, page). Enter saves and moves down, Shift+Enter up, Ctrl+Enter saves in place, arrows move between rows in the same field, Ctrl+arrows jump to the first or last row, Alt+arrows change page, Esc puts a cell back.
 

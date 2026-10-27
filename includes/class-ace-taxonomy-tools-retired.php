@@ -5,7 +5,7 @@
  * - Term meta flag `_ace_retired` on the taxonomies chosen in settings.
  * - Retired terms hidden from editor term pickers for non-admins (REST + classic).
  * - Archive still resolves; served long-lived through the cache layer and purged
- *   only when the flag toggles or a post in the term is saved.
+ *   only when the flag toggles, a post in the term is saved, or a post joins or leaves it.
  * - Optional "Historical" label on the archive title (theme) and SEO title (Ace Crawl Enhancer).
  *
  * @package Ace_Taxonomy_Tools
@@ -30,6 +30,7 @@ final class Ace_Taxonomy_Tools_Retired {
         add_action( 'added_term_meta', [ $this, 'on_meta_change' ], 10, 3 );
         add_action( 'deleted_term_meta', [ $this, 'on_meta_change' ], 10, 3 );
         add_action( 'save_post', [ $this, 'on_post_save' ], 20, 2 );
+        add_action( 'set_object_terms', [ $this, 'on_set_terms' ], 10, 6 );
 
         add_filter( 'get_terms_args', [ $this, 'hide_in_classic_pickers' ], 10, 2 );
         add_filter( 'single_term_title', [ $this, 'label_title' ] );
@@ -152,6 +153,26 @@ final class Ace_Taxonomy_Tools_Retired {
                 if ( self::is_retired( $term ) ) {
                     $this->purge_archive( $term );
                 }
+            }
+        }
+    }
+
+    /**
+     * Terms added to or removed from a post. save_post only sees the terms after the
+     * save, so taking a post out of a retired term never purged that archive; the
+     * symmetric difference of old and new tt_ids covers both directions.
+     */
+    public function on_set_terms( $object_id, $terms, $tt_ids, $taxonomy, $append, $old_tt_ids ): void {
+        if ( ! in_array( $taxonomy, Ace_Taxonomy_Tools::retired_taxonomies(), true ) || wp_is_post_revision( (int) $object_id ) ) {
+            return;
+        }
+        $new     = array_map( 'intval', (array) $tt_ids );
+        $old     = array_map( 'intval', (array) $old_tt_ids );
+        $changed = array_unique( array_merge( array_diff( $old, $new ), array_diff( $new, $old ) ) );
+        foreach ( $changed as $tt_id ) {
+            $term = get_term_by( 'term_taxonomy_id', $tt_id, $taxonomy );
+            if ( $term instanceof WP_Term && self::is_retired( $term ) ) {
+                $this->purge_archive( $term );
             }
         }
     }

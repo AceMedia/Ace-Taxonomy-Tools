@@ -4,7 +4,7 @@ Tags: taxonomy, terms, bulk edit, archive, categories
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,9 @@ Part of the Ace plugin family (Ace Crawl Enhancer, Ace Redis Cache, Ace Communit
 Open an issue on the plugin's GitHub repository.
 
 == Changelog ==
+
+= 0.3.2 =
+* Taking a post out of a retired term now purges that term's archive too.
 
 = 0.3.1 =
 * Batch editor keyboard model: a legend above the table and a live "where am I" line (term, field, row, page). Enter saves and moves down, Shift+Enter up, Ctrl+Enter saves in place, arrows move between rows in the same field, Ctrl+arrows jump to the first or last row, Alt+arrows change page, Esc puts a cell back.
