@@ -68,6 +68,7 @@ final class Ace_Taxonomy_Tools_Batch_Editor {
                 'saved'   => __( 'Saved', 'ace-taxonomy-tools' ),
                 'skipped' => __( 'No change', 'ace-taxonomy-tools' ),
                 'error'   => __( 'Error', 'ace-taxonomy-tools' ),
+                /* translators: %d: number of terms. */
                 'apply'   => __( 'Apply to %d terms', 'ace-taxonomy-tools' ),
             ],
         ] );

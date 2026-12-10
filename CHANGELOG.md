@@ -2,6 +2,9 @@
 
 Plain-English record of what changed in each release. Dates are when the version was pushed.
 
+## 0.3.3 - 10 December 2026
+- Plugin Check clean-up: settings field ids are escaped where they are printed, and translator comments are added. Tested up to WordPress 7.2.
+
 ## 0.3.2 - 27 October 2026
 - Taking a post out of a retired term now purges that term's archive too, not only adding one.
 

@@ -2,9 +2,9 @@
 Contributors: shanerounce
 Tags: taxonomy, terms, bulk edit, archive, categories
 Requires at least: 6.4
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,9 @@ Part of the Ace plugin family (Ace Crawl Enhancer, Ace Redis Cache, Ace Communit
 Open an issue on the plugin's GitHub repository.
 
 == Changelog ==
+
+= 0.3.3 =
+* Plugin Check clean-up: escaped settings field ids and translator comments. Tested up to WordPress 7.2.
 
 = 0.3.2 =
 * Taking a post out of a retired term now purges that term's archive too.
